@@ -1,49 +1,45 @@
 apiVersion: apps/v1
 kind: Deployment
-metadata:
-  name: splitmate-backend
+metadata: 
+  name: backend
   namespace: splitmate
 spec:
-  replicas: 2
-  selector:
+  replicas: 1
+  selector: 
     matchLabels:
-      app: splitmate-backend
+      app: backend
   template:
-    metadata:
+    metadata: 
       labels:
-        app: splitmate-backend
+        app: backend
     spec:
       containers:
         - name: backend
-          image: YOUR_BACKEND_IMAGE
-          imagePullPolicy: IfNotPresent
+          image: abhishekchaurasia0707/backend:v1
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
+          env:
+            - name: PORT 
+              value: "8080"
+            - name: NODE_ENV
+              value: "production"
+            - name: FRONTEND_ORIGIN
+              value: "http://localhost:5173"
+            - name: DB_HOST
+              value: "database-1.c1km8kaa4vjp.us-west-2.rds.amazonaws.com"
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: "admin"
+            - name: DB_PASSWORD
+              value: "admin123"
 
-          envFrom:
-            - configMapRef:
-                name: splitmate-backend-config
-            - secretRef:
-                name: splitmate-backend-secret
+            - name: DB_NAME
+              value: "splitmate"
 
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "500m"
-              memory: "512Mi"
+            - name: JWT_SECRET
+              value: "304c8784d6f244ffff4e49654baea637dbb020bea4af87ed6c5c16fdeed03ee3"
 
-          readinessProbe:
-            httpGet:
-              path: /api/health
-              port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 10
-
-          livenessProbe:
-            httpGet:
-              path: /api/health
-              port: 8080
-            initialDelaySeconds: 20
-            periodSeconds: 20
+            - name: JWT_EXPIRES_IN
+              value: "7d"

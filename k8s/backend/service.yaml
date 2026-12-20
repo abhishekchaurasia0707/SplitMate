@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: splitmate-backend
+  name: backend
   namespace: splitmate
 spec:
   type: ClusterIP
   selector:
-    app: splitmate-backend
+    app: backend
   ports:
     - name: http
       port: 8080
